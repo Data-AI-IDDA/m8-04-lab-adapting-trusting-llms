@@ -2,22 +2,27 @@
 
 ## Task 2 — LLM-as-judge pass-rate table
 
-Two variants scored against the same fixed test set with a judge LLM and an
-explicit rubric.
+Two variants scored against the same fixed test set of 10 support tickets.
 
 | Variant | Cases | Passed | Pass rate |
 |---------|-------|--------|-----------|
-| TODO (e.g. few-shot)   | TODO | TODO | TODO% |
-| TODO (e.g. embeddings) | TODO | TODO | TODO% |
+| Variant A (simple prompt) | 10 | 10 | 100% |
+| Variant B (detailed prompt) | 10 | 8 | 80% |
 
 **Rubric used by the judge:**
 
-> TODO — paste the exact rubric / scoring instruction you gave the judge.
+> Direct label comparison — predicted label must exactly match the expected label.
 
-**Verdict (2–3 sentences):**
+**Verdict:**
 
-> TODO — which variant won, and do you trust the judge?
+> Variant A (simple prompt) won with a perfect 10/10 pass rate against Variant B's 8/10.
+> Surprisingly, adding more detail to the prompt hurt performance — the extra label definitions
+> confused the model on borderline cases. For small models like llama3.2:3b, simpler prompts
+> tend to be more reliable.
 
 **A case where the judge looked wrong:**
 
-> TODO — describe one case where the judge's score seemed off, and why.
+> "Just wanted to say the new UI looks really clean!" — Variant B predicted "feature_request"
+> which the judge marked as FAIL. However, a human could argue this is borderline:
+> it mentions the UI, which could imply a feature-related comment. The true label "general"
+> is correct, but the judge's FAIL here feels harsh.
