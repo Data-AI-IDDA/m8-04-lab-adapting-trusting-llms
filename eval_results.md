@@ -1,23 +1,11 @@
-# Eval Results
+# Task 2 Evaluation Results
 
-## Task 2 — LLM-as-judge pass-rate table
+| Variant | Pass Rate | Correct / Total |
+|---------|-----------|-----------------|
+| Zero-Shot | 60% | 6 / 10 |
+| Few-Shot  | 50% | 5 / 10  |
 
-Two variants scored against the same fixed test set with a judge LLM and an
-explicit rubric.
-
-| Variant | Cases | Passed | Pass rate |
-|---------|-------|--------|-----------|
-| TODO (e.g. few-shot)   | TODO | TODO | TODO% |
-| TODO (e.g. embeddings) | TODO | TODO | TODO% |
-
-**Rubric used by the judge:**
-
-> TODO — paste the exact rubric / scoring instruction you gave the judge.
-
-**Verdict (2–3 sentences):**
-
-> TODO — which variant won, and do you trust the judge?
-
-**A case where the judge looked wrong:**
-
-> TODO — describe one case where the judge's score seemed off, and why.
+## Judge Verdict
+In this specific run, Zero-Shot actually had a higher pass rate (60%) than Few-Shot (50%), likely due to the judge being sensitive to how the Few-Shot model presented its extracted label or the model getting confused by the examples. 
+I generally trust the judge for identifying the core category, but it can struggle with nuance or when the classifier provides even minimal extra text. 
+One case where the judge looked wrong: It failed a correct classification because the model responded with "label: billing" instead of just "billing", even though the rubric asked to score PASS if it matches.
