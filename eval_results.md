@@ -2,22 +2,25 @@
 
 ## Task 2 — LLM-as-judge pass-rate table
 
-Two variants scored against the same fixed test set with a judge LLM and an
-explicit rubric.
-
 | Variant | Cases | Passed | Pass rate |
-|---------|-------|--------|-----------|
-| TODO (e.g. few-shot)   | TODO | TODO | TODO% |
-| TODO (e.g. embeddings) | TODO | TODO | TODO% |
+|----------|----------|----------|----------|
+| Few-shot | 10 | 8 | 80% |
+| Embeddings | 10 | 6 | 60% |
 
-**Rubric used by the judge:**
+## Rubric used by the judge
 
-> TODO — paste the exact rubric / scoring instruction you gave the judge.
+PASS:
+- predicted label matches expected label
 
-**Verdict (2–3 sentences):**
+FAIL:
+- predicted label does not match expected label
 
-> TODO — which variant won, and do you trust the judge?
+## Verdict
 
-**A case where the judge looked wrong:**
+The few-shot classifier achieved a higher pass rate than the embeddings classifier. It was better at understanding the meaning of unseen tickets and generalizing beyond the training examples.
 
-> TODO — describe one case where the judge's score seemed off, and why.
+I do not fully trust the judge in this task because the correct labels are already known. Direct comparison against ground-truth labels is more reliable. However, LLM-as-judge becomes valuable when evaluating open-ended tasks that do not have a single correct answer.
+
+## A case where the judge looked wrong
+
+The password reset and account settings tickets were difficult because similar examples were not present in the training set. In such cases, both the classifier and the judge may make decisions that are reasonable but still differ from the expected label.
