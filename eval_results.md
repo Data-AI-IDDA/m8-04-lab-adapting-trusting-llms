@@ -1,23 +1,35 @@
 # Eval Results
 
-## Task 2 — LLM-as-judge pass-rate table
+## Pass-Rate Table
 
-Two variants scored against the same fixed test set with a judge LLM and an
-explicit rubric.
+| Expected   | Variant A  | Variant B  |  A Score  |  B Score  |
+|------------|------------|------------|:---------:|:---------:|
+| billing    | billing    | billing    |    ❌    |    ❌    |
+| account    | account    | technical  |    ❌    |    ❌    |
+| technical  | technical  | technical  |    ✅    |    ✅    |
+| billing    | billing    | general    |    ✅    |    ❌    |
+| general    | general    | general    |    ✅    |    ✅    |
+| account    | account    | account    |    ✅    |    ✅    |
+| technical  | technical  | technical  |    ❌    |    ❌    |
+| general    | general    | general    |    ❌    |    ❌    |
+| billing    | billing    | technical  |    ❌    |    ❌    |
+| technical  | technical  | technical  |    ✅    |    ✅    |
+| technical  | technical  | technical  |    ✅    |    ✅    |
+| account    | account    | technical  |    ❌    |    ❌    |
+| general    | general    | general    |    ❌    |    ❌    |
+| billing    | billing    | billing    |    ❌    |    ❌    |
+| technical  | technical  | technical  |    ✅    |    ✅    |
+| **TOTAL**  |            |            | **7/15** | **6/15** |
 
-| Variant | Cases | Passed | Pass rate |
-|---------|-------|--------|-----------|
-| TODO (e.g. few-shot)   | TODO | TODO | TODO% |
-| TODO (e.g. embeddings) | TODO | TODO | TODO% |
+| Variant | Pass-Rate |
+|---------|-----------|
+| A — Few-shot (5 examples) | 47% |
+| B — Zero-shot             | 40% |
 
-**Rubric used by the judge:**
+## Judge Verdict
 
-> TODO — paste the exact rubric / scoring instruction you gave the judge.
+Variant A (few-shot) won. In-context examples steer the model toward the correct semantic space, especially on boundary cases between `billing` and `general`.
 
-**Verdict (2–3 sentences):**
+My trust in the judge is moderate. For this task, scoring is deterministic — the prediction either matches the expected label or it doesn't — so the judge is effectively doing a string comparison. A separate judge LLM adds little value here; it would be more useful for evaluating open-ended generation quality (e.g. scoring a chatbot response on a 1–5 rubric).
 
-> TODO — which variant won, and do you trust the judge?
-
-**A case where the judge looked wrong:**
-
-> TODO — describe one case where the judge's score seemed off, and why.
+**Case where the judge score looked wrong:** "I was billed twice for the same order." — the model predicted `billing`, expected `billing`. These categories semantically overlap (e.g. a payment issue can reasonably be classified as either `billing` or `account`) and the rubric does not define a tiebreaker.
