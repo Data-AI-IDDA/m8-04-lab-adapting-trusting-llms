@@ -1,4 +1,4 @@
-google-genai
+requests
 sentence-transformers
 numpy
 scikit-learn
