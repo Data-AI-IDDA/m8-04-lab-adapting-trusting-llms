@@ -9,8 +9,17 @@ env/
 # Secrets
 .env
 
-# Model caches
+# Model caches / downloaded models
 .cache/
+huggingface/
+.huggingface/
+sentence_transformers/
+models/
+
+# Env files
+.env
+.env.*
+!.env.example
 
 # OS
 .DS_Store
