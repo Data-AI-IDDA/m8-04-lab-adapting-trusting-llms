@@ -1,4 +1,6 @@
-google-genai
-sentence-transformers
+requests
 numpy
+pandas
 scikit-learn
+sentence-transformers
+jupyter
