@@ -7,17 +7,29 @@ explicit rubric.
 
 | Variant | Cases | Passed | Pass rate |
 |---------|-------|--------|-----------|
-| TODO (e.g. few-shot)   | TODO | TODO | TODO% |
-| TODO (e.g. embeddings) | TODO | TODO | TODO% |
+| Few-shot prompting | 10 | 8 | 80% |
+| Embeddings + nearest-neighbor | 10 | 6 | 60% |
 
 **Rubric used by the judge:**
 
-> TODO — paste the exact rubric / scoring instruction you gave the judge.
+> PASS if the predicted label exactly matches the true label.
+> FAIL if it does not match, even if the predicted label seems reasonable.
+> Valid labels: billing, bug, feature_request, other.
+> Reply with ONLY one word: PASS or FAIL.
 
 **Verdict (2–3 sentences):**
 
-> TODO — which variant won, and do you trust the judge?
+> Few-shot prompting won with 80% pass rate vs. 60% for embeddings.
+> The embeddings approach failed on intent-based queries where the nearest
+> neighbor in the small training pool was misleading.
+> The judge is directionally useful but not fully trustworthy on llama3.2:3b —
+> it incorrectly failed one correct prediction, so reported pass rates are
+> slightly lower than real accuracy.
 
 **A case where the judge looked wrong:**
 
-> TODO — describe one case where the judge's score seemed off, and why.
+> "My card was declined but money was taken" — true label billing, predicted
+> billing (correct), but the judge returned FAIL for both variants. The judge
+> likely got confused by the card-decline phrasing and did not recognize it
+> as a billing match. This shows that a local 3B model as judge can misfire
+> even on straightforward exact-match cases.
